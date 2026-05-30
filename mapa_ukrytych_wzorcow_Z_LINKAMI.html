@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Ukrytych Wzorców — Mądrość Kobiety</title>
+<style>
+  :root {
+    --red: #B9202B;
+    --red-dark: #7A1620;
+    --red-light: #D8424D;
+    --gold: #CEB589;
+    --beige: #E3CFAA;
+    --offwhite: #F6F6F2;
+    --black: #0A0A0A;
+    --black-soft: #1F1F1D;
+    --text-muted: #7A7772;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--offwhite);
+    color: var(--black-soft);
+    min-height: 100vh;
+  }
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: var(--red); transition: width 0.4s ease;
+    z-index: 1000;
+  }
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.5s ease;
+  }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* COVER */
+  .cover {
+    background: var(--red-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(185,32,43,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(206,181,137,0.15) 0%, transparent 50%);
+  }
+  .cover-content { position: relative; z-index: 1; max-width: 640px; }
+  .brand-tag {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px; opacity: 0.9;
+  }
+  .cover h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    color: var(--white);
+    line-height: 1.1;
+    font-weight: normal;
+    margin-bottom: 16px;
+  }
+  .cover h1 span { color: var(--gold); }
+  .cover-subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--beige);
+    line-height: 1.7;
+    margin-bottom: 50px;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+  }
+  .cover-patterns {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 50px;
+  }
+  .pattern-tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(206,181,137,0.3);
+    color: var(--beige);
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none; cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    padding: 16px 40px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--beige); transform: translateY(-1px); }
+  .cover-note {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    margin-top: 24px; letter-spacing: 0.5px;
+  }
+
+  /* CONTENT PAGES */
+  .content-page {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 60px 30px 100px;
+  }
+  .section-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+  h2 em { color: var(--red); font-style: normal; }
+  .intro-text {
+    font-size: 18px; line-height: 1.8;
+    color: var(--black-soft);
+    margin-bottom: 30px;
+  }
+  p { line-height: 1.8; color: var(--black-soft); margin-bottom: 16px; }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 30px 0;
+  }
+
+  /* LEGEND CARDS */
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 30px 0;
+  }
+  @media(max-width: 560px) { .legend-grid { grid-template-columns: 1fr; } }
+  .legend-card {
+    background: var(--white);
+    border-left: 4px solid var(--red);
+    padding: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .legend-card.card-5 { grid-column: 1 / -1; }
+  @media(max-width: 560px) { .legend-card.card-5 { grid-column: auto; } }
+  .legend-card .num {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 6px;
+    font-family: 'Arial', sans-serif;
+  }
+  .legend-card h3 { font-size: 17px; font-weight: normal; margin-bottom: 6px; color: var(--black); }
+  .legend-card p { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+  /* PATTERN PAGES */
+  .pattern-header {
+    background: var(--red-dark);
+    padding: 50px 30px 40px;
+    text-align: center;
+  }
+  .pattern-header .pnum {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .pattern-header h2 {
+    color: var(--white); margin: 0 0 12px;
+    font-size: clamp(28px, 5vw, 48px);
+  }
+  .pattern-header .belief {
+    color: var(--beige); font-size: 15px;
+    font-style: italic; line-height: 1.6;
+  }
+
+  .pattern-body { max-width: 740px; margin: 0 auto; padding: 50px 30px 100px; }
+
+  /* SIGNALS */
+  .signals-title {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 16px;
+  }
+  .signal-list { list-style: none; margin-bottom: 30px; }
+  .signal-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--beige);
+    font-size: 15px; line-height: 1.6;
+    cursor: pointer;
+  }
+  .signal-list li:last-child { border-bottom: none; }
+  .signal-list li input[type="checkbox"] {
+    width: 18px; height: 18px; flex-shrink: 0;
+    accent-color: var(--red); margin-top: 3px; cursor: pointer;
+  }
+
+  /* QUESTIONS */
+  .question-block { margin-bottom: 28px; }
+  .question-label {
+    font-size: 14px; font-style: italic;
+    color: var(--red-dark); margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  textarea {
+    width: 100%; min-height: 80px;
+    border: 1px solid var(--beige);
+    border-radius: 2px; padding: 12px;
+    font-family: 'Georgia', serif; font-size: 14px;
+    color: var(--black-soft); background: var(--white);
+    resize: vertical; line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--red); }
+
+  /* MINI MAP */
+  .mini-map {
+    background: var(--offwhite);
+    border: 1px solid var(--beige);
+    border-radius: 4px;
+    padding: 24px;
+    margin: 30px 0;
+  }
+  .mini-map-title {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 16px;
+  }
+  .mini-map-flow {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center;
+  }
+  .flow-item {
+    background: var(--white); border: 1px solid var(--beige);
+    padding: 8px 14px; border-radius: 20px;
+    font-size: 13px; color: var(--black-soft);
+  }
+  .flow-arrow { color: var(--gold); font-size: 18px; }
+
+  /* BRIDGE CARD */
+  .bridge-card {
+    background: var(--red-dark);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 4px;
+    margin-top: 36px;
+  }
+  .bridge-card .bridge-label {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .bridge-card p { color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+  .btn-bridge {
+    background: var(--gold); color: var(--black);
+    border: none; cursor: pointer;
+    font-family: 'Georgia', serif; font-size: 14px;
+    padding: 12px 28px; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-bridge:hover { background: var(--beige); }
+
+  /* TEST PAGE */
+  .test-grid { display: grid; gap: 24px; margin: 30px 0; }
+  .test-card {
+    background: var(--white);
+    border: 1px solid var(--beige);
+    border-radius: 4px; padding: 24px;
+  }
+  .test-card h3 {
+    font-size: 16px; font-weight: normal;
+    color: var(--red-dark); margin-bottom: 16px;
+  }
+  .scale-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .scale-btn {
+    flex: 1; min-width: 60px;
+    border: 1px solid var(--beige);
+    background: var(--offwhite); cursor: pointer;
+    padding: 10px 6px; border-radius: 2px;
+    font-family: 'Georgia', serif; font-size: 13px;
+    color: var(--text-muted); text-align: center;
+    transition: all 0.2s;
+  }
+  .scale-btn.selected {
+    background: var(--red); border-color: var(--red);
+    color: var(--white);
+  }
+  .scale-btn:hover:not(.selected) { border-color: var(--red-light); color: var(--red); }
+  .scale-label { font-size: 11px; display: block; margin-top: 3px; }
+
+  /* RESULT PAGE */
+  .result-hero {
+    background: var(--red-dark);
+    padding: 60px 30px;
+    text-align: center;
+  }
+  .result-hero .result-tag {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .result-hero h2 {
+    color: var(--white); font-size: clamp(26px, 4vw, 42px);
+    margin-bottom: 12px;
+  }
+  .result-hero .result-pattern {
+    font-size: clamp(20px, 3vw, 32px);
+    color: var(--gold); font-style: italic;
+    margin-bottom: 20px;
+  }
+  .result-hero p { color: var(--beige); font-size: 16px; max-width: 520px; margin: 0 auto; }
+
+  .result-body { max-width: 740px; margin: 0 auto; padding: 50px 30px 100px; }
+  .score-bars { margin: 30px 0; }
+  .score-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 14px;
+  }
+  .score-name { width: 180px; font-size: 13px; color: var(--black-soft); flex-shrink: 0; }
+  .score-bar-bg {
+    flex: 1; height: 12px;
+    background: var(--beige); border-radius: 6px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 6px;
+    background: var(--red);
+    transition: width 1s ease;
+  }
+  .score-val { width: 30px; font-size: 13px; color: var(--text-muted); text-align: right; }
+
+  .workshop-cards { display: grid; gap: 16px; margin: 30px 0; }
+  .workshop-card {
+    background: var(--white); border: 1px solid var(--beige);
+    border-radius: 4px; padding: 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .workshop-card.featured {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red);
+  }
+  .workshop-card .wnum {
+    background: var(--red); color: var(--white);
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .workshop-card.featured .wnum { background: var(--red-dark); }
+  .workshop-card h3 { font-size: 16px; font-weight: normal; color: var(--red-dark); margin-bottom: 6px; }
+  .workshop-card p { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .featured-badge {
+    background: var(--red); color: var(--white);
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 10px; margin-left: 8px;
+  }
+
+  /* ODZYSKAJ SIEBIE */
+  .odzyskaj-card {
+    background: var(--black);
+    color: var(--white); padding: 40px;
+    border-radius: 4px; text-align: center;
+    margin: 40px 0;
+  }
+  .odzyskaj-card .od-label {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .odzyskaj-card h3 { font-size: 28px; font-weight: normal; color: var(--white); margin-bottom: 12px; }
+  .odzyskaj-card p { color: rgba(255,255,255,0.7); margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  /* NAV BUTTONS */
+  .nav-buttons {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--beige);
+    padding: 16px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+  }
+  .btn-nav {
+    background: none; border: 1px solid var(--beige);
+    cursor: pointer; font-family: 'Georgia', serif;
+    font-size: 14px; padding: 10px 24px;
+    color: var(--text-muted); border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-nav:hover { border-color: var(--red); color: var(--red); }
+  .btn-nav.next {
+    background: var(--red); border-color: var(--red);
+    color: var(--white);
+  }
+  .btn-nav.next:hover { background: var(--red-dark); }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+  .page-counter {
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    color: var(--text-muted); letter-spacing: 1px;
+  }
+
+  /* INTRO CHECK */
+  .check-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--beige);
+  }
+  .check-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--red); color: var(--white);
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .check-item p { margin: 0; line-height: 1.6; }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px; margin: 28px 0;
+    background: var(--white);
+  }
+  .quote-block p { font-style: italic; font-size: 17px; color: var(--red-dark); margin: 0; }
+
+  /* SIGNAL ALARM */
+  .alarm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  @media(max-width: 480px) { .alarm-grid { grid-template-columns: 1fr; } }
+  .alarm-item {
+    border: 1px solid var(--beige); padding: 16px;
+    background: var(--white); border-radius: 2px;
+  }
+  .alarm-item label { font-size: 14px; line-height: 1.5; cursor: pointer; display: flex; gap: 10px; }
+
+  /* BELIEF TABLE */
+  .belief-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+  .belief-table td { padding: 14px 16px; border: 1px solid var(--beige); font-size: 14px; line-height: 1.6; vertical-align: top; }
+  .belief-table td:first-child { background: var(--offwhite); color: var(--text-muted); width: 45%; font-style: italic; }
+  .belief-table td:last-child { color: var(--red-dark); font-weight: bold; }
+
+  /* SCENARIO BOXES */
+  .scenario-box {
+    border-radius: 4px; padding: 28px; margin-bottom: 28px;
+  }
+  .scenario-box.scenario-single {
+    background: var(--white); border: 2px solid var(--red);
+  }
+  .scenario-box.scenario-bundle {
+    background: var(--red-dark); color: var(--white);
+  }
+  .scenario-box.scenario-all {
+    background: var(--black); color: var(--white);
+  }
+  .scenario-box .sc-label {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .scenario-box h3 { font-size: 20px; font-weight: normal; margin-bottom: 10px; }
+  .scenario-box.scenario-single h3 { color: var(--red-dark); }
+  .scenario-box.scenario-bundle h3, .scenario-box.scenario-all h3 { color: var(--white); }
+  .scenario-box p { font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+  .scenario-box.scenario-single p { color: var(--black-soft); }
+  .scenario-box.scenario-bundle p, .scenario-box.scenario-all p { color: rgba(255,255,255,0.75); }
+
+  /* BUNDLE TAGS */
+  .bundle-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .bundle-tag {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(206,181,137,0.4);
+    color: var(--beige); font-size: 12px; padding: 5px 12px; border-radius: 14px;
+    font-family: 'Arial', sans-serif; letter-spacing: 0.5px;
+  }
+  .bundle-tag.highlight { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+  /* ALL WORKSHOPS ACCORDION */
+  .workshop-item {
+    border: 1px solid var(--beige); border-radius: 4px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .workshop-item.top-pick { border-color: var(--red); }
+  .workshop-item-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; cursor: pointer; background: var(--white);
+    transition: background 0.15s;
+  }
+  .workshop-item-header:hover { background: var(--offwhite); }
+  .workshop-item.top-pick .workshop-item-header { background: #FFF5F5; }
+  .workshop-item-left { display: flex; align-items: center; gap: 12px; }
+  .workshop-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--beige); flex-shrink: 0;
+  }
+  .workshop-item.top-pick .workshop-dot { background: var(--red); }
+  .workshop-item-title { font-size: 15px; color: var(--black); }
+  .workshop-item.top-pick .workshop-item-title { color: var(--red-dark); font-weight: bold; }
+  .workshop-item-score { font-size: 12px; color: var(--text-muted); }
+  .workshop-item-body {
+    display: none; padding: 16px 20px;
+    background: var(--offwhite); border-top: 1px solid var(--beige);
+    font-size: 14px; line-height: 1.7;
+  }
+  .workshop-item-body.open { display: block; }
+  .btn-workshop-cta {
+    display: inline-block; margin-top: 12px;
+    background: var(--red); color: var(--white); border: none;
+    font-family: 'Georgia', serif; font-size: 13px;
+    padding: 10px 22px; border-radius: 2px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-workshop-cta:hover { background: var(--red-dark); }
+
+  /* ADD-ON NOTE */
+  .addon-note {
+    background: var(--offwhite); border: 1px solid var(--beige);
+    border-radius: 4px; padding: 20px 24px; margin-top: 16px;
+    font-size: 13px; line-height: 1.7; color: var(--text-muted);
+  }
+  .addon-note strong { color: var(--black-soft); }
+
+  /* PRINT STYLES */
+  @media print { .nav-buttons { display: none; } }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--offwhite); }
+  ::-webkit-scrollbar-thumb { background: var(--beige); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width: 0%"></div>
+
+<!-- PAGE 0: COVER -->
+<div class="page active" id="p0">
+  <div class="cover">
+    <div class="cover-content">
+      <div class="brand-tag">Mądrość Kobiety</div>
+      <h1>Mapa <span>Ukrytych</span><br>Wzorców</h1>
+      <p class="cover-subtitle">Sprawdź, który z 5 wzorców najmocniej kieruje dziś Twoim życiem — i od którego warsztatu warto zacząć.</p>
+      <div class="cover-patterns">
+        <span class="pattern-tag">Ciało</span>
+        <span class="pattern-tag">Pieniądze</span>
+        <span class="pattern-tag">Sukces</span>
+        <span class="pattern-tag">Gorset</span>
+        <span class="pattern-tag">Miłość</span>
+      </div>
+      <button class="btn-primary" onclick="goTo(1)">Zacznij mapować →</button>
+      <p class="cover-note">Bezpłatny workbook · Czas: ok. 30 minut</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: JAK KORZYSTAĆ -->
+<div class="page" id="p1">
+  <div class="content-page">
+    <div class="section-label">Zanim zaczniesz</div>
+    <h2>Jak korzystać<br>z tej <em>Mapy</em>?</h2>
+    <p class="intro-text">Ten workbook to nie test osobowości. To lustro. Przychodzisz tu z kartką, długopisem i gotowością do szczerego spotkania ze sobą.</p>
+    <div class="divider"></div>
+    <div class="check-item">
+      <div class="check-icon">1</div>
+      <p><strong>Idź po kolei.</strong> Każdy wzorzec ma swoje pytania i sygnały. Nie pomijaj ich — nawet jeśli wydają się oczywiste.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-icon">2</div>
+      <p><strong>Pisz uczciwie.</strong> Nie ma dobrych ani złych odpowiedzi. Nikt poza Tobą nie przeczyta Twoich notatek.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-icon">3</div>
+      <p><strong>Zaznaczaj to, co rezonuje.</strong> Jeśli coś „kłuje" lub wywołuje napięcie — to sygnał wart uwagi.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-icon">4</div>
+      <p><strong>Test na końcu wskaże dominujący wzorzec.</strong> To Twój punkt wyjścia — nie diagnoza, nie wyrok.</p>
+    </div>
+    <div class="check-item">
+      <div class="check-icon">5</div>
+      <p><strong>Mapa wskaże konkretny warsztat.</strong> Każdy wzorzec ma swój warsztat online, w którym możesz pójść głębiej.</p>
+    </div>
+    <div class="quote-block">
+      <p>„Nie musisz pracować ze wszystkim naraz. Wystarczy zobaczyć, który wzorzec dziś woła o uwagę."</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: PO CO CI TA MAPA -->
+<div class="page" id="p2">
+  <div class="content-page">
+    <div class="section-label">Kontekst</div>
+    <h2>Po co Ci<br>ta <em>Mapa</em>?</h2>
+    <p class="intro-text">Jeśli dużo już rozumiesz, ale wciąż wracasz do tych samych schematów — to nie musi być brak silnej woli. To może być stara gra, która działa w tle.</p>
+    <p>Przekonania i wzorce działają jak program zainstalowany dawno temu. Kiedyś mogły Cię chronić. Dziś możesz zobaczyć, ile kosztują.</p>
+    <div class="divider"></div>
+    <p><strong>Ta Mapa pomoże Ci zobaczyć:</strong></p>
+    <ul style="margin: 16px 0 16px 20px; line-height: 2;">
+      <li>Który wzorzec działa dziś najsilniej w Twoim życiu</li>
+      <li>Jakie przekonanie może być pod spodem</li>
+      <li>Jaka jest cena tego wzorca</li>
+      <li>Od którego warsztatu warto zacząć pracę</li>
+    </ul>
+    <div class="quote-block">
+      <p>„Kiedy uświadamiasz sobie mechanizm, odzyskujesz wybór."</p>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">Workbook nie zastępuje terapii ani konsultacji specjalistycznej. To narzędzie diagnozy i pierwszego wglądu — prowadzące do dalszej pracy warsztatowej.</p>
+  </div>
+</div>
+
+<!-- PAGE 3: LEGENDA 5 WZORCÓW -->
+<div class="page" id="p3">
+  <div class="content-page">
+    <div class="section-label">Przegląd</div>
+    <h2>5 wzorców,<br>które możesz <em>nosić</em></h2>
+    <p>Każdy wzorzec ma nazwę, swój obszar życia i ukryte przekonanie, które go napędza. Sprawdź, czy któreś nazwy od razu coś wywołują.</p>
+    <div class="legend-grid">
+      <div class="legend-card">
+        <div class="num">Wzorzec 1</div>
+        <h3>Ciało / NAD-WAGA</h3>
+        <p>Ciało jako archiwum ważności. Walka o bycie widzianą.</p>
+      </div>
+      <div class="legend-card">
+        <div class="num">Wzorzec 2</div>
+        <h3>Pieniądze / BOGACTWO</h3>
+        <p>Sufit finansowy. Poczucie winy za więcej.</p>
+      </div>
+      <div class="legend-card">
+        <div class="num">Wzorzec 3</div>
+        <h3>Sukces / TWARZE SUKCESU</h3>
+        <p>Lęk przed widocznością. Uzasadnianie pragnień.</p>
+      </div>
+      <div class="legend-card">
+        <div class="num">Wzorzec 4</div>
+        <h3>Gorset / RELACJA ZE SOBĄ</h3>
+        <p>Cudze oczekiwania. Perfekcjonizm. Niewystarczalność.</p>
+      </div>
+      <div class="legend-card card-5">
+        <div class="num">Wzorzec 5</div>
+        <h3>Miłość / RELACJE Z INNYMI</h3>
+        <p>Dawanie za dużo. Tracenie siebie w relacji. Koszt miłości.</p>
+      </div>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">Możliwe, że coś poczujesz już tutaj. To dobry znak — Mapa pracuje.</p>
+  </div>
+</div>
+
+<!-- PAGE 4: SYGNAŁ ALARMOWY -->
+<div class="page" id="p4">
+  <div class="content-page">
+    <div class="section-label">Ćwiczenie wstępne</div>
+    <h2>Mój <em>sygnał</em><br>alarmowy</h2>
+    <p>Zanim wejdziesz w poszczególne wzorce, zatrzymaj się na chwilę. Zaznacz, w którym obszarze czujesz dziś największe napięcie, frustrację lub poczucie utknięcia.</p>
+    <div class="alarm-grid">
+      <div class="alarm-item">
+        <label><input type="checkbox"> Moje ciało / waga / to, jak się w nim czuję</label>
+      </div>
+      <div class="alarm-item">
+        <label><input type="checkbox"> Moje pieniądze / zarobki / poczucie finansowego bezpieczeństwa</label>
+      </div>
+      <div class="alarm-item">
+        <label><input type="checkbox"> Mój sukces / kariera / widoczność</label>
+      </div>
+      <div class="alarm-item">
+        <label><input type="checkbox"> Moja relacja ze sobą / poczucie własnej wartości</label>
+      </div>
+      <div class="alarm-item">
+        <label><input type="checkbox"> Moje relacje z innymi / bliskie związki / granice</label>
+      </div>
+      <div class="alarm-item">
+        <label><input type="checkbox"> Odczuwam napięcie w kilku lub we wszystkich tych obszarach</label>
+      </div>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Gdzie najbardziej boli? Napisz jednym zdaniem:</div>
+      <textarea placeholder="Dziś najbardziej czuję napięcie w..."></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Co chciałabyś zobaczyć lub zrozumieć po przejściu tej Mapy?</div>
+      <textarea placeholder="Po przejściu Mapy chcę wiedzieć / poczuć / zobaczyć..."></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: WZORZEC 1 - CIAŁO -->
+<div class="page" id="p5">
+  <div class="pattern-header">
+    <div class="pnum">Wzorzec 1 · 5</div>
+    <h2>Ciało / NAD-WAGA</h2>
+    <p class="belief">Przekonanie bazowe: „Nie jestem ważna."</p>
+  </div>
+  <div class="pattern-body">
+    <p>Ciało często nosi to, czego nie powiedziałyśmy głośno. Nadwaga, zmęczenie, niewidzialność, przeciążenie — to mogą być sygnały starej gry, a nie tylko fizjologiczny problem.</p>
+    <div class="divider"></div>
+    <div class="signals-title">Sprawdź, czy któreś zdania brzmią znajomo:</div>
+    <ul class="signal-list" id="signals-1">
+      <li><input type="checkbox"> Czuję, że moje potrzeby są mniej ważne niż potrzeby innych</li>
+      <li><input type="checkbox"> Moje ciało to coś, z czym walczę, a nie coś, z czym żyję</li>
+      <li><input type="checkbox"> Czuję, że muszę „zasłużyć" na dobre traktowanie swojego ciała</li>
+      <li><input type="checkbox"> Jedzenie bywa sposobem na stres, nagrodzenie się lub ucieczkę</li>
+      <li><input type="checkbox"> Gdy chcę być zauważona, czuję wstyd lub lęk</li>
+      <li><input type="checkbox"> Czuję, że dźwigam zbyt wiele — i że ciało to pokazuje</li>
+    </ul>
+    <div class="question-block">
+      <div class="question-label">Najczęściej w obszarze ciała czuję...</div>
+      <textarea placeholder="Zapisz tu szczerze. To jest dla Ciebie."></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Moje ciało próbuje mi powiedzieć...</div>
+      <textarea placeholder="Co by powiedziało Twoje ciało, gdyby mogło mówić?"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Gdybym czuła się ważna — co robiłabym inaczej?</div>
+      <textarea></textarea>
+    </div>
+    <div class="mini-map">
+      <div class="mini-map-title">Mini-mapa wzorca</div>
+      <div class="mini-map-flow">
+        <span class="flow-item">Pragnę być ważna</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Boję się, że nie jestem</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Chowam się lub dźwigam więcej</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Płacę ciałem</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wracam do punktu wyjścia</span>
+      </div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-label">Twój następny krok</div>
+      <p>Jeśli ten wzorzec poruszył Cię najmocniej — to może być znak, że właśnie tutaj działa Twoja stara gra. W warsztacie <strong>NAD-WAGA</strong> przechodzimy przez ten mechanizm głębiej: od rozpoznania wzorca do nowego wyboru.</p>
+      <button class="btn-bridge" onclick="otworz(LINKI.nadwaga)">Dowiedz się więcej o warsztacie NAD-WAGA →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: WZORZEC 2 - PIENIĄDZE -->
+<div class="page" id="p6">
+  <div class="pattern-header">
+    <div class="pnum">Wzorzec 2 · 5</div>
+    <h2>Pieniądze / BOGACTWO</h2>
+    <p class="belief">Przekonanie bazowe: „Jeśli będę mieć więcej, coś stracę."</p>
+  </div>
+  <div class="pattern-body">
+    <p>Sufit finansowy często nie jest kwestią umiejętności ani szczęścia. To może być stara gra, w której większe pieniądze są kojarzone z utratą miłości, oceną lub koniecznością zmiany, na którą Twój układ nerwowy nie jest gotowy.</p>
+    <div class="divider"></div>
+    <div class="signals-title">Sprawdź, czy któreś zdania brzmią znajomo:</div>
+    <ul class="signal-list">
+      <li><input type="checkbox"> Mam poczucie winy, gdy mam więcej niż bliskie osoby</li>
+      <li><input type="checkbox"> Gdy zarabiam dobrze, pojawia się lęk, że to nie potrwa</li>
+      <li><input type="checkbox"> Boję się, że jak będę bogata, to ludzie zmienią do mnie stosunek</li>
+      <li><input type="checkbox"> Sabotaję własne finansowe decyzje lub możliwości</li>
+      <li><input type="checkbox"> Pieniądze wydają się niebezpiecznym tematem w relacjach</li>
+      <li><input type="checkbox"> Wierzę, że „nie jestem typem osoby, która dużo zarabia"</li>
+    </ul>
+    <div class="question-block">
+      <div class="question-label">Co pieniądze znaczą dla mnie poza pieniędzmi? (bezpieczeństwo, wolność, strach, wina...)</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Gdybym zarabiała 3× więcej, co by się zmieniło? Co bym zyskała? Co by mnie to kosztowało?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Moje ukryte przekonanie o pieniądzach może brzmieć...</div>
+      <textarea placeholder="„Pieniądze to..." / „Bogata kobieta to..." / „Jak będę bogata, to...""></textarea>
+    </div>
+    <div class="mini-map">
+      <div class="mini-map-title">Mini-mapa wzorca</div>
+      <div class="mini-map-flow">
+        <span class="flow-item">Pragnę więcej</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Boję się straty lub oceny</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Hamuję lub sabotaję</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Zostaję w suficie</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wracam do punktu wyjścia</span>
+      </div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-label">Twój następny krok</div>
+      <p>Jeśli ten wzorzec poruszył Cię najmocniej, w warsztacie <strong>BOGACTWO BEZ POCZUCIA WINY</strong> przechodzimy przez przekonania, które budują sufit finansowy — i przez proces ich rozbrojenia.</p>
+      <button class="btn-bridge" onclick="otworz(LINKI.bogactwo)">Dowiedz się więcej o warsztacie BOGACTWO →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: WZORZEC 3 - SUKCES -->
+<div class="page" id="p7">
+  <div class="pattern-header">
+    <div class="pnum">Wzorzec 3 · 5</div>
+    <h2>Sukces / TWARZE SUKCESU</h2>
+    <p class="belief">Przekonanie bazowe: „Nie wolno mi chcieć za dużo."</p>
+  </div>
+  <div class="pattern-body">
+    <p>Kobiety uczą się wcześnie, że ambicja bywa niebezpieczna — że sukces może kosztować akceptację, miłość lub poczucie przynależności. Ten wzorzec sprawia, że marzysz i jednocześnie hamujesz.</p>
+    <div class="divider"></div>
+    <div class="signals-title">Sprawdź, czy któreś zdania brzmią znajomo:</div>
+    <ul class="signal-list">
+      <li><input type="checkbox"> Mam marzenia, o których nikomu nie mówię — bo boję się oceny</li>
+      <li><input type="checkbox"> Umniejszam swoje osiągnięcia albo unikam mówienia o sukcesach</li>
+      <li><input type="checkbox"> Boję się, że jak wyjdę przed szereg, stracę relacje</li>
+      <li><input type="checkbox"> Mam poczucie winy, gdy mi idzie lepiej niż innym</li>
+      <li><input type="checkbox"> Nie wiem, czy wolno mi chcieć tego, czego naprawdę chcę</li>
+      <li><input type="checkbox"> Sabotaję szanse na większą widoczność lub rozpoznanie</li>
+    </ul>
+    <div class="question-block">
+      <div class="question-label">Czego tak naprawdę chcę — i o czym boję się mówić głośno?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Co by się stało, gdybym naprawdę była widoczna i odniosła sukces?</div>
+      <textarea placeholder="Kto mógłby mnie ocenić? Co mogłabym stracić?"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Ten wzorzec kosztuje mnie...</div>
+      <textarea></textarea>
+    </div>
+    <div class="mini-map">
+      <div class="mini-map-title">Mini-mapa wzorca</div>
+      <div class="mini-map-flow">
+        <span class="flow-item">Mam pragnienia</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Boję się widoczności</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Chowam się lub udaję mniejszą</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Czuję frustrację</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wracam do punktu wyjścia</span>
+      </div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-label">Twój następny krok</div>
+      <p>Jeśli ten wzorzec poruszył Cię najmocniej, w warsztacie <strong>TWARZE MOJEGO SUKCESU</strong> pracujemy nad przekonaniami, które blokują widoczność, ambicję i prawo do własnych pragnień.</p>
+      <button class="btn-bridge" onclick="otworz(LINKI.sukces)">Dowiedz się więcej o warsztacie SUKCES →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: WZORZEC 4 - GORSET -->
+<div class="page" id="p8">
+  <div class="pattern-header">
+    <div class="pnum">Wzorzec 4 · 5</div>
+    <h2>Gorset / RELACJA ZE SOBĄ</h2>
+    <p class="belief">Przekonanie bazowe: „Nie jestem wystarczająca."</p>
+  </div>
+  <div class="pattern-body">
+    <p>Gorset cudzych oczekiwań to wzorzec, w którym budujesz swoją wartość na podstawie tego, co robisz dla innych — a nie na tym, kim jesteś. Perfekcjonizm, niewystarczalność i lęk przed oceną to jego znaki rozpoznawcze.</p>
+    <div class="divider"></div>
+    <div class="signals-title">Sprawdź, czy któreś zdania brzmią znajomo:</div>
+    <ul class="signal-list">
+      <li><input type="checkbox"> Czuję, że muszę ciągle udowadniać swoją wartość</li>
+      <li><input type="checkbox"> Boję się, że jak pokażę słabość — stracę szacunek lub miłość</li>
+      <li><input type="checkbox"> Mam trudność z proszeniem o pomoc — wolę dać radę sama</li>
+      <li><input type="checkbox"> Mam wobec siebie wymagania, których nie miałabym wobec innych</li>
+      <li><input type="checkbox"> Gdy odpuszczam, czuję wstyd lub poczucie winy</li>
+      <li><input type="checkbox"> Nie wiem, czego chcę — wiem tylko, czego oczekują ode mnie inni</li>
+    </ul>
+    <div class="question-block">
+      <div class="question-label">Czyich oczekiwań najbardziej się boję nie spełnić?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Jak traktuję siebie, gdy popełniam błąd lub „nie daję rady"?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Gdybym już dziś wiedziała, że jestem wystarczająca — co bym zrobiła inaczej?</div>
+      <textarea></textarea>
+    </div>
+    <div class="mini-map">
+      <div class="mini-map-title">Mini-mapa wzorca</div>
+      <div class="mini-map-flow">
+        <span class="flow-item">Chcę być wystarczająca</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Boję się, że nie jestem</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Spełniam, perfekcjonizuję</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wypalam się</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wracam do punktu wyjścia</span>
+      </div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-label">Twój następny krok</div>
+      <p>Jeśli ten wzorzec poruszył Cię najmocniej, w warsztacie <strong>GORSET CUDZYCH OCZEKIWAŃ</strong> pracujemy nad fundamentem: relacją ze sobą, swoją wartością i prawem do bycia sobą bez tłumaczenia się.</p>
+      <button class="btn-bridge" onclick="otworz(LINKI.gorset)">Dowiedz się więcej o warsztacie GORSET →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9: WZORZEC 5 - MIŁOŚĆ -->
+<div class="page" id="p9">
+  <div class="pattern-header">
+    <div class="pnum">Wzorzec 5 · 5</div>
+    <h2>Miłość / RELACJE Z INNYMI</h2>
+    <p class="belief">Przekonanie bazowe: „Muszę zasłużyć na miłość."</p>
+  </div>
+  <div class="pattern-body">
+    <p>Ten wzorzec sprawia, że dajesz więcej, niż możesz dać — i nie dlatego, że chcesz, ale dlatego że boisz się, co się stanie, gdy przestaniesz. Tracisz siebie w relacji i nie wiesz, gdzie zaczyna się Twoja granica.</p>
+    <div class="divider"></div>
+    <div class="signals-title">Sprawdź, czy któreś zdania brzmią znajomo:</div>
+    <ul class="signal-list">
+      <li><input type="checkbox"> Daję w relacjach więcej, niż otrzymuję — i mam trudność z zatrzymaniem tego</li>
+      <li><input type="checkbox"> Boję się, że jeśli nie będę potrzebna — nie będę kochana</li>
+      <li><input type="checkbox"> Trudno mi mówić „nie" bliskim osobom bez poczucia winy</li>
+      <li><input type="checkbox"> Czuję się odpowiedzialna za emocje i szczęście innych</li>
+      <li><input type="checkbox"> Tracę poczucie siebie w bliskich relacjach</li>
+      <li><input type="checkbox"> Boję się samotności bardziej niż złej relacji</li>
+    </ul>
+    <div class="question-block">
+      <div class="question-label">Czego najbardziej boję się w relacjach z innymi?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Co robię, żeby być lubiana, kochana lub akceptowana — czego naprawdę nie chcę robić?</div>
+      <textarea></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-label">Gdybym wiedziała, że jestem kochana bez zasługiwania — co by się zmieniło?</div>
+      <textarea></textarea>
+    </div>
+    <div class="mini-map">
+      <div class="mini-map-title">Mini-mapa wzorca</div>
+      <div class="mini-map-flow">
+        <span class="flow-item">Chcę miłości</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Boję się odrzucenia</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Daję, opiekuję, kontroluję</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Tracę siebie</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Wracam do punktu wyjścia</span>
+      </div>
+    </div>
+    <div class="bridge-card">
+      <div class="bridge-label">Twój następny krok</div>
+      <p>Jeśli ten wzorzec poruszył Cię najmocniej, w warsztacie <strong>MIŁOŚĆ KTÓRA KOSZTUJE</strong> pracujemy z przekonaniami, które sprawiają, że miłość kosztuje Cię za dużo siebie.</p>
+      <button class="btn-bridge" onclick="otworz(LINKI.relacje)">Dowiedz się więcej o warsztacie MIŁOŚĆ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 10: TEST PUNKTOWY -->
+<div class="page" id="p10">
+  <div class="content-page">
+    <div class="section-label">Test podsumowujący</div>
+    <h2>Który wzorzec<br>dziś <em>działa</em> najsilniej?</h2>
+    <p>Dla każdego wzorca zaznacz, jak mocno rezonuje z Twoim obecnym doświadczeniem. Nie ma dobrych ani złych odpowiedzi.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>Wzorzec 1 — Ciało / NAD-WAGA</h3>
+        <div class="scale-row" id="scale-1">
+          <button class="scale-btn" onclick="setScore(1,0,this)">0<span class="scale-label">nie czuję</span></button>
+          <button class="scale-btn" onclick="setScore(1,1,this)">1<span class="scale-label">trochę</span></button>
+          <button class="scale-btn" onclick="setScore(1,2,this)">2<span class="scale-label">mocno</span></button>
+          <button class="scale-btn" onclick="setScore(1,3,this)">3<span class="scale-label">bardzo mocno</span></button>
+        </div>
+      </div>
+      <div class="test-card">
+        <h3>Wzorzec 2 — Pieniądze / BOGACTWO</h3>
+        <div class="scale-row" id="scale-2">
+          <button class="scale-btn" onclick="setScore(2,0,this)">0<span class="scale-label">nie czuję</span></button>
+          <button class="scale-btn" onclick="setScore(2,1,this)">1<span class="scale-label">trochę</span></button>
+          <button class="scale-btn" onclick="setScore(2,2,this)">2<span class="scale-label">mocno</span></button>
+          <button class="scale-btn" onclick="setScore(2,3,this)">3<span class="scale-label">bardzo mocno</span></button>
+        </div>
+      </div>
+      <div class="test-card">
+        <h3>Wzorzec 3 — Sukces / TWARZE SUKCESU</h3>
+        <div class="scale-row" id="scale-3">
+          <button class="scale-btn" onclick="setScore(3,0,this)">0<span class="scale-label">nie czuję</span></button>
+          <button class="scale-btn" onclick="setScore(3,1,this)">1<span class="scale-label">trochę</span></button>
+          <button class="scale-btn" onclick="setScore(3,2,this)">2<span class="scale-label">mocno</span></button>
+          <button class="scale-btn" onclick="setScore(3,3,this)">3<span class="scale-label">bardzo mocno</span></button>
+        </div>
+      </div>
+      <div class="test-card">
+        <h3>Wzorzec 4 — Gorset / RELACJA ZE SOBĄ</h3>
+        <div class="scale-row" id="scale-4">
+          <button class="scale-btn" onclick="setScore(4,0,this)">0<span class="scale-label">nie czuję</span></button>
+          <button class="scale-btn" onclick="setScore(4,1,this)">1<span class="scale-label">trochę</span></button>
+          <button class="scale-btn" onclick="setScore(4,2,this)">2<span class="scale-label">mocno</span></button>
+          <button class="scale-btn" onclick="setScore(4,3,this)">3<span class="scale-label">bardzo mocno</span></button>
+        </div>
+      </div>
+      <div class="test-card">
+        <h3>Wzorzec 5 — Miłość / RELACJE Z INNYMI</h3>
+        <div class="scale-row" id="scale-5">
+          <button class="scale-btn" onclick="setScore(5,0,this)">0<span class="scale-label">nie czuję</span></button>
+          <button class="scale-btn" onclick="setScore(5,1,this)">1<span class="scale-label">trochę</span></button>
+          <button class="scale-btn" onclick="setScore(5,2,this)">2<span class="scale-label">mocno</span></button>
+          <button class="scale-btn" onclick="setScore(5,3,this)">3<span class="scale-label">bardzo mocno</span></button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="btn-primary" onclick="showResult()">Zobacz mój wynik →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 11: WYNIK -->
+<div class="page" id="p11">
+  <div class="result-hero">
+    <div class="result-tag">Twoja Mapa Wzorców</div>
+    <h2 id="result-headline">Twój dominujący wzorzec:</h2>
+    <div class="result-pattern" id="result-pattern-name">—</div>
+    <p id="result-intro">Przejdź dalej, aby zobaczyć pełny obraz i rekomendowaną ścieżkę.</p>
+  </div>
+  <div class="result-body">
+
+    <!-- WYKRES WYNIKÓW -->
+    <div class="section-label">Twój profil wzorców</div>
+    <h2 style="font-size: 22px; margin-bottom: 6px;">Mapa Twoich <em>wzorców</em></h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Im wyższy wynik, tym mocniej dany wzorzec może działać w tle Twojego życia.</p>
+    <div class="score-bars" id="score-bars"></div>
+    <div class="divider"></div>
+
+    <!-- REKOMENDACJA (zmienia się dynamicznie) -->
+    <div id="recommendation-section"></div>
+
+    <!-- WSZYSTKIE WARSZTATY — OSOBNO -->
+    <div style="margin-top: 48px;">
+      <div class="section-label">Wszystkie warsztaty</div>
+      <h2 style="font-size: 22px; margin-bottom: 8px;">Możesz zacząć od <em>jednego</em>.<br>Możesz wybrać kilka.</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Każdy warsztat działa samodzielnie. Możesz kupić jeden, potem dokupić kolejny. Możesz wybrać dwa od razu. Nie ma złej kolejności — jest tylko Twoja kolejność.</p>
+      <div id="all-workshops-list"></div>
+    </div>
+
+    <!-- PYTANIA REFLEKSYJNE -->
+    <div style="margin-top: 48px;">
+      <div class="section-label">Twoje odkrycia</div>
+      <h2 style="font-size: 22px; margin-bottom: 20px;">Zanim zamkniesz tę <em>Mapę</em></h2>
+      <div class="question-block">
+        <div class="question-label">Moje przekonanie bazowe może brzmieć...</div>
+        <textarea id="final-belief" placeholder="Zapisz, jakie przekonanie odkryłaś podczas tej Mapy."></textarea>
+      </div>
+      <div class="question-block">
+        <div class="question-label">Ten wzorzec (lub te wzorce) kosztują mnie...</div>
+        <textarea placeholder="Co tracisz lub czego nie masz z powodu tych wzorców?"></textarea>
+      </div>
+      <div class="question-block">
+        <div class="question-label">Mój następny konkretny krok to...</div>
+        <textarea placeholder="Jedno działanie, które możesz podjąć po przejściu tej Mapy."></textarea>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top: 40px;">
+      <p>„Kiedy uświadamiasz sobie mechanizm, odzyskujesz wybór. Nie musisz pracować ze wszystkim naraz. Wystarczy jeden wzorzec. Jeden krok."</p>
+    </div>
+    <p style="font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 20px;">— Mądrość Kobiety</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-buttons" id="nav-bar">
+  <button class="btn-nav" id="btn-back" onclick="goBack()">← Wróć</button>
+  <span class="page-counter" id="page-counter">1 / 11</span>
+  <button class="btn-nav next" id="btn-next" onclick="goNext()">Dalej →</button>
+</div>
+
+<script>
+  // ============================================================
+  // UZUPEŁNIJ SWÓJ ADRES STRONY — zmień tylko tę jedną linię!
+  // Przykład: const DOMENA = 'https://madroscKobiety.pl';
+  // (bez ukośnika na końcu, z https://)
+  const DOMENA = 'https://madrosckobiety.pl/';
+  // ============================================================
+
+  const LINKI = {
+    nadwaga:  DOMENA + '/produkt/warsztat-nadwaga',
+    bogactwo: DOMENA + '/produkt/warsztat-bogactwo',
+    sukces:   DOMENA + '/produkt/warsztat-twarze-sukcesu',
+    gorset:   DOMENA + '/produkt/warsztat-gorset',
+    relacje:  DOMENA + '/produkt/warsztat-relacje',
+    odzyskaj: DOMENA + '/produkt/odzyskaj-siebie',
+    pakiet3:  DOMENA + '/produkt/pakiet-3-warsztaty',
+    pakiet5:  DOMENA + '/produkt/pakiet-pelny-5',
+    sklep:    DOMENA + '/sklep'
+  };
+
+  function idDoLinku(id) {
+    var m = { 1: LINKI.nadwaga, 2: LINKI.bogactwo, 3: LINKI.sukces, 4: LINKI.gorset, 5: LINKI.relacje };
+    return m[id] || LINKI.sklep;
+  }
+
+  function otworz(url) { window.open(url, '_blank'); }
+
+  const TOTAL_PAGES = 12;
+  let current = 0;
+  let scores = { 1: -1, 2: -1, 3: -1, 4: -1, 5: -1 };
+
+  const patternData = {
+    1: { name: 'Ciało / NAD-WAGA', workshop: 'NAD-WAGA', desc: 'Wzorzec związany z ważnością, ciałem i przeciążeniem.' },
+    2: { name: 'Pieniądze / BOGACTWO', workshop: 'BOGACTWO BEZ POCZUCIA WINY', desc: 'Wzorzec sufitu finansowego i poczucia winy za więcej.' },
+    3: { name: 'Sukces / TWARZE SUKCESU', workshop: 'TWARZE MOJEGO SUKCESU', desc: 'Wzorzec lęku przed widocznością i prawem do pragnień.' },
+    4: { name: 'Gorset / RELACJA ZE SOBĄ', workshop: 'GORSET CUDZYCH OCZEKIWAŃ', desc: 'Wzorzec perfekcjonizmu i niewystarczalności.' },
+    5: { name: 'Miłość / RELACJE Z INNYMI', workshop: 'MIŁOŚĆ KTÓRA KOSZTUJE', desc: 'Wzorzec zasługiwania na miłość i tracenia siebie w relacji.' }
+  };
+
+  function goTo(n) {
+    if (n < 0 || n >= TOTAL_PAGES) return;
+    document.getElementById('p' + current).classList.remove('active');
+    current = n;
+    document.getElementById('p' + current).classList.add('active');
+    updateNav();
+    updateProgress();
+    window.scrollTo(0, 0);
+  }
+
+  function goNext() { goTo(current + 1); }
+  function goBack() { goTo(current - 1); }
+
+  function updateNav() {
+    const nav = document.getElementById('nav-bar');
+    const back = document.getElementById('btn-back');
+    const next = document.getElementById('btn-next');
+    const counter = document.getElementById('page-counter');
+
+    if (current === 0) {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'flex';
+      back.disabled = (current <= 1);
+      const isLast = (current === TOTAL_PAGES - 1);
+      next.textContent = isLast ? 'Zakończ' : 'Dalej →';
+      if (isLast) next.onclick = () => {};
+      else next.onclick = goNext;
+      counter.textContent = current + ' / ' + (TOTAL_PAGES - 1);
+    }
+  }
+
+  function updateProgress() {
+    const pct = (current / (TOTAL_PAGES - 1)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  function setScore(pattern, value, btn) {
+    scores[pattern] = value;
+    const row = document.getElementById('scale-' + pattern);
+    row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function getScoreVal(i) { return scores[i] >= 0 ? scores[i] : 0; }
+
+  function showResult() {
+    // === ANALIZA WYNIKÓW ===
+    const allScores = [1,2,3,4,5].map(i => ({ id: i, s: getScoreVal(i) }))
+                                  .sort((a,b) => b.s - a.s);
+    const maxScore = allScores[0].s;
+    const dominant = allScores[0].id;
+    const highPatterns = allScores.filter(x => x.s >= 2);   // 2-3 = "mocno"
+    const anyPatterns  = allScores.filter(x => x.s >= 1);   // 1+ = zauważalne
+    const secondaryTop = allScores.filter(x => x.s === maxScore && x.id !== dominant);
+    const tied = secondaryTop.length > 0 && maxScore > 0;
+
+    // === NAGŁÓWEK HERO ===
+    if (maxScore === 0) {
+      document.getElementById('result-headline').textContent = 'Czas na pierwsze spojrzenie:';
+      document.getElementById('result-pattern-name').textContent = 'Wzorce czekają na odkrycie';
+      document.getElementById('result-intro').textContent = 'Wróć do wzorców i zatrzymaj się dłużej przy tych, które coś wywołały.';
+    } else if (highPatterns.length >= 4) {
+      document.getElementById('result-headline').textContent = 'Twoje wzorce są aktywne w wielu obszarach:';
+      document.getElementById('result-pattern-name').textContent = 'Profil wielowzorcowy';
+      document.getElementById('result-intro').textContent = 'Wiele wzorców działa jednocześnie. To częste — i to ma swój sens. Możesz zacząć od fundamentu.';
+    } else if (tied || highPatterns.length >= 2) {
+      const names = highPatterns.slice(0,2).map(x => patternData[x.id].name.split('/')[0].trim()).join(' + ');
+      document.getElementById('result-headline').textContent = 'Twoje dwa główne wzorce:';
+      document.getElementById('result-pattern-name').textContent = names;
+      document.getElementById('result-intro').textContent = 'Oba wzorce pokazały się wyraźnie. Możesz pracować z jednym — możesz też wybrać oba.';
+    } else {
+      document.getElementById('result-headline').textContent = 'Twój dominujący wzorzec:';
+      document.getElementById('result-pattern-name').textContent = patternData[dominant].name;
+      document.getElementById('result-intro').textContent = patternData[dominant].desc;
+    }
+
+    // === WYKRES ===
+    const barsEl = document.getElementById('score-bars');
+    barsEl.innerHTML = '';
+    allScores.forEach(({ id, s }) => {
+      const pct = (s / 3) * 100;
+      const isTop = highPatterns.some(x => x.id === id);
+      barsEl.innerHTML += `
+        <div class="score-row">
+          <div class="score-name" style="${isTop ? 'color:var(--red-dark);font-weight:bold' : ''}">${patternData[id].name}</div>
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" style="width:${pct}%; background:${id===dominant&&!tied ? 'var(--red)' : isTop ? 'var(--gold)' : '#D9D3CD'}"></div>
+          </div>
+          <div class="score-val">${s}/3</div>
+        </div>`;
+    });
+
+    // === SEKCJA REKOMENDACJI (3 SCENARIUSZE) ===
+    const recEl = document.getElementById('recommendation-section');
+    recEl.innerHTML = '';
+
+    if (maxScore === 0) {
+      // Brak wyraźnych wzorców
+      recEl.innerHTML = `
+        <div class="scenario-box scenario-single">
+          <div class="sc-label">Sugestia</div>
+          <h3>Przejdź przez wzorce jeszcze raz</h3>
+          <p>Wróć do stron z wzorcami i zostań dłużej przy sygnałach. Czasem to, co nie boli, boli najbardziej — bo nauczyłyśmy się tego nie czuć.</p>
+          <p>Jeśli jednak chcesz zacząć od fundamentu przekonań — warsztat ODZYSKAJ SIEBIE jest dobrym pierwszym krokiem.</p>
+          <button class="btn-primary" style="font-size:14px;padding:12px 24px;" onclick="otworz(LINKI.odzyskaj)">Poznaj warsztat ODZYSKAJ SIEBIE →</button>
+        </div>`;
+
+    } else if (highPatterns.length >= 4) {
+      // SCENARIUSZ 3: wielowzorcowy — sugeruj cały pakiet lub ODZYSKAJ SIEBIE
+      const tagList = highPatterns.map(x =>
+        `<span class="bundle-tag">${patternData[x.id].workshop}</span>`).join('');
+      recEl.innerHTML = `
+        <div class="scenario-box scenario-all">
+          <div class="sc-label">Rekomendacja dla profilu wielowzorcowego</div>
+          <h3>Wiele wzorców, jeden fundament</h3>
+          <div class="bundle-tags" style="margin-bottom:14px;">${tagList}</div>
+          <p>Kiedy wzorce są aktywne w wielu obszarach jednocześnie, często oznacza to, że mają wspólny korzeń — jedno przekonanie, które „zasila" kilka z nich. Dlatego warto zacząć od fundamentu.</p>
+          <p>Warsztat <strong>ODZYSKAJ SIEBIE</strong> pomoże Ci zobaczyć ten mechanizm i przejść przez Formułę9 — zanim wejdziesz głębiej w poszczególne wzorce.</p>
+          <button class="btn-primary" style="font-size:14px;padding:12px 24px;margin-bottom:14px;" onclick="otworz(LINKI.odzyskaj)">Zacznij od ODZYSKAJ SIEBIE →</button>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);">A potem możesz dołożyć warsztaty specjalistyczne po kolei — każdy działa samodzielnie.</p>
+        </div>
+        <div class="addon-note">
+          <strong>Chcesz od razu wziąć kilka warsztatów?</strong> Możesz wybrać dowolną kombinację poniżej. Każdy warsztat jest osobny i działa niezależnie — możesz je robić w swoim tempie, w dowolnej kolejności.
+        </div>`;
+
+    } else if (highPatterns.length >= 2) {
+      // SCENARIUSZ 2: 2-3 wzorce — bundle lub dwa osobno
+      const top2 = highPatterns.slice(0,2);
+      const tagList = top2.map(x =>
+        `<span class="bundle-tag highlight">${patternData[x.id].workshop}</span>`).join('') +
+        highPatterns.slice(2).map(x =>
+        `<span class="bundle-tag">${patternData[x.id].workshop}</span>`).join('');
+      recEl.innerHTML = `
+        <div class="scenario-box scenario-single">
+          <div class="sc-label">Rekomendacja — dwa wzorce</div>
+          <h3>Dwa wzorce, dwie ścieżki — Twój wybór</h3>
+          <div class="bundle-tags">${tagList}</div>
+          <p>Oba obszary pokazały się wyraźnie. Możesz zacząć od jednego — tego, który dziś bardziej woła. Możesz też wziąć oba od razu i pracować z nimi równolegle we własnym tempie.</p>
+          <p>Oba warsztaty są nagranymi kursami do samodzielnej pracy. Nie musisz się spieszyć.</p>
+        </div>
+        <div class="scenario-box scenario-bundle">
+          <div class="sc-label">Opcja alternatywna</div>
+          <h3>Chcesz najpierw zrozumieć mechanizm?</h3>
+          <p>Jeśli czujesz, że za tymi wzorcami jest coś wspólnego, co jeszcze nie jest do końca widoczne — warsztat <strong>ODZYSKAJ SIEBIE</strong> pomoże Ci to zobaczyć. To praca z samym mechanizmem przekonań, zanim wejdziesz w konkretne obszary.</p>
+          <button class="btn-primary" style="font-size:14px;padding:11px 22px;" onclick="otworz(LINKI.odzyskaj)">Poznaj ODZYSKAJ SIEBIE →</button>
+        </div>
+        <div class="addon-note">
+          <strong>Kupujesz jeden warsztat i chcesz potem dołożyć drugi?</strong> Każdy warsztat można kupić osobno w dowolnym momencie. Nie tracisz nic, zaczynając od jednego.
+        </div>`;
+
+    } else {
+      // SCENARIUSZ 1: 1 dominujący wzorzec
+      const pd = patternData[dominant];
+      const others = allScores.filter(x => x.id !== dominant && x.s >= 1);
+      recEl.innerHTML = `
+        <div class="scenario-box scenario-single">
+          <div class="sc-label">Rekomendacja — jeden wzorzec</div>
+          <h3>Twój punkt wyjścia: ${pd.workshop}</h3>
+          <p>Ten wzorzec dziś pokazuje się najwyraźniej. To może być znak, że właśnie tutaj jest Twoja stara gra — ta, od której warto zacząć.</p>
+          <p>Warsztat <strong>${pd.workshop}</strong> przeprowadza Cię przez ten konkretny mechanizm krok po kroku — od rozpoznania do nowego wyboru.</p>
+          <button class="btn-workshop-cta" style="background:var(--red-dark);" onclick="otworz(idDoLinku(dominant))">Przejdź do warsztatu ${pd.workshop} →</button>
+        </div>
+        ${others.length ? `
+        <div class="scenario-box scenario-bundle">
+          <div class="sc-label">Zauważyłam też inne wzorce</div>
+          <h3>Inne wzorce, które się pojawiły</h3>
+          <div class="bundle-tags">
+            ${others.map(x=>`<span class="bundle-tag">${patternData[x.id].workshop} · ${x.s}/3</span>`).join('')}
+          </div>
+          <p>Te wzorce mają wynik niższy od głównego, ale się pojawiły. Możesz po pierwszym warsztacie wrócić do tej Mapy i sprawdzić, czy któryś woła głośniej.</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);">Każdy warsztat można dokupić osobno w dowolnym momencie — nie musisz decydować teraz.</p>
+        </div>` : ''}
+        <div class="addon-note">
+          <strong>Chcesz wziąć więcej niż jeden warsztat?</strong> To możliwe. Możesz kupić dwa, trzy lub wszystkie pięć — każdy działa niezależnie. Możesz zacząć od jednego i dokupować kolejne w swoim tempie.
+        </div>`;
+    }
+
+    // === LISTA WSZYSTKICH WARSZTATÓW (rozwijane) ===
+    const listEl = document.getElementById('all-workshops-list');
+    listEl.innerHTML = '';
+    allScores.forEach(({ id, s }) => {
+      const pd = patternData[id];
+      const isTop = id === dominant && maxScore > 0 && !tied;
+      const scoreLabel = s === 3 ? 'Bardzo mocno' : s === 2 ? 'Mocno' : s === 1 ? 'Trochę' : 'Nie zaznaczyłam';
+      listEl.innerHTML += `
+        <div class="workshop-item ${isTop ? 'top-pick' : ''}">
+          <div class="workshop-item-header" onclick="toggleWorkshop(this)">
+            <div class="workshop-item-left">
+              <div class="workshop-dot"></div>
+              <span class="workshop-item-title">${pd.workshop}${isTop ? ' ★' : ''}</span>
+            </div>
+            <span class="workshop-item-score">${scoreLabel} (${s}/3) ▾</span>
+          </div>
+          <div class="workshop-item-body">
+            <p>${pd.desc}</p>
+            <p style="font-size:13px;color:var(--text-muted);">Nagrany warsztat do samodzielnej pracy. Możesz go kupić osobno lub w dowolnej kombinacji z innymi.</p>
+            <button class="btn-workshop-cta" onclick="otworz(idDoLinku(id))">Dowiedz się więcej o warsztacie ${pd.workshop} →</button>
+          </div>
+        </div>`;
+    });
+
+    // ODZYSKAJ SIEBIE na końcu listy
+    listEl.innerHTML += `
+      <div style="margin-top: 24px;">
+        <div class="odzyskaj-card">
+          <div class="od-label">Fundament pracy z przekonaniami · Formuła9</div>
+          <h3>ODZYSKAJ SIEBIE</h3>
+          <p>Warsztat o mechanizmie przekonań i Formule9. Działa jako fundament — możesz go wziąć przed warsztatami specjalistycznymi, po nich, albo zamiast nich, jeśli chcesz najpierw zobaczyć cały mechanizm od środka.</p>
+          <button class="btn-primary" style="font-size:14px;padding:12px 28px;" onclick="otworz(LINKI.odzyskaj)">Dowiedz się więcej o ODZYSKAJ SIEBIE →</button>
+        </div>
+      </div>`;
+
+    goTo(11);
+  }
+
+  function toggleWorkshop(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+    const arrow = header.querySelector('.workshop-item-score');
+    if (body.classList.contains('open')) {
+      arrow.textContent = arrow.textContent.replace('▾','▴');
+    } else {
+      arrow.textContent = arrow.textContent.replace('▴','▾');
+    }
+  }
+
+  // Init
+  updateNav();
+  updateProgress();
+</script>
+</body>
+</html>
